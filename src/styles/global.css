@@ -659,3 +659,6 @@ th { color: var(--plum); background: var(--blush); }
 .concept-bar { margin: 0; padding: 7px 16px; text-align: center; font-size: 13px; line-height: 1.4; font-weight: 600; letter-spacing: .01em; color: #fff; background: #4a2433; }
 .footer .footer-concept { grid-column: 1 / -1; margin-top: 6px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.22); font-size: 14px; line-height: 1.6; }
 .footer .footer-concept a { text-decoration: underline; text-underline-offset: 3px; }
+/* Footer CTA card: keep its copy readable on the light card and size the single button to its label (mobile keeps the full-width stack). */
+.footer .footer-cta p { color: var(--plum); }
+.footer .footer-cta .button-row { display: flex; }
