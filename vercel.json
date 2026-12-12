@@ -1,7 +1,21 @@
 {
-  "rewrites": [
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "ms-flower-boutique-demo.vercel.app" }],
+      "destination": "https://flower.mspixelpulse.com/:path*",
+      "permanent": true
+    }
+  ],
+  "headers": [
     {
       "source": "/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/((?!sitemap\\.xml$).*)",
       "destination": "/index.html"
     }
   ]

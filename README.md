@@ -8,15 +8,15 @@ Bloom by Maryam is a polished demo brand for a Toronto/GTA flower boutique offer
 
 ## Demo Admin
 
-- Email: `admin@bloombymaryam.ca`
+- Email: `admin@example.com`
 - Password: `demo123`
 
 ## Features
 
 - Responsive premium storefront with soft floral branding, pastel gradients, elegant typography, and tasteful animation.
 - Shop page with search, filters, sorting, product cards, wishlist buttons, quick view links, and cart actions.
-- Product detail pages with size options, delivery date/time, gift message, add-ons, quantity, care notes, guarantee, delivery info, and reviews.
-- No-login cart and Order Inquiry flow with totals, delivery fee, estimated HST calculation, generated email template, mailto fallback, and prefilled WhatsApp fallback.
+- Product detail pages with size options, delivery date/time, gift message, add-ons, quantity, care notes, guarantee, and delivery info. No reviews, testimonials or ratings are shown: this is a fictional business.
+- No-login cart and "Order (demo)" flow with totals, delivery fee, estimated HST calculation and an on-screen order preview. Nothing is sent; the confirmation states that no order was placed.
 - Luxury-style navigation with primary Shop, Occasions, Events, and Contact dropdowns plus mobile accordion menus.
 - Dedicated landing routes for every major occasion and event service.
 - Wedding flowers page with packages, services, gallery-style visuals, and a detailed consultation form.
@@ -31,10 +31,18 @@ Hidden demo routes: Login, Register, Customer Dashboard, Admin Dashboard.
 
 ## Order Flow
 
-- Customers can browse and add products to cart without an account.
-- Order Inquiry generates a professional email template for `hello@mspixelpulse.com`.
-- WhatsApp buttons use a prefilled message and WhatsApp number `+1 (437) 973-1724` / `14379731724`.
-- Real email sending is not configured in this static demo. The inquiry payload is structured so EmailJS or Formspree can be added later without redesigning the form.
+Bloom by Maryam is a fictional concept website, not a real business.
+
+- Visitors can browse and add products to the cart without an account.
+- Every order button leads to the "Order (demo)" form at `/order-inquiry`. It validates in the browser and shows "This is a concept website — no order was placed". It sends nothing anywhere.
+- The wedding consultation form is the same kind of local demonstration.
+- There are no WhatsApp, phone or email ordering actions. Do not add any.
+- Only the Contact page form sends a message. It is labelled as a "website like this" inquiry and goes to the central MSPixelPulse inquiry pipeline (`src/lib/mspInquiry.js`), not to a florist.
+
+## Concept labelling and indexing
+
+- `index.html` shows a slim "Concept website by MSPixelPulse — not a real business" bar on every page. The footer carries one credit link to the case study and one "Request a free website demo" link.
+- The site is public but not indexed: `vercel.json` sends `X-Robots-Tag: noindex, follow` on every route and `index.html` has the matching robots meta tag. `public/robots.txt` allows crawling so the noindex can be seen. There is no sitemap.
 
 ## Tech Stack
 
@@ -70,7 +78,7 @@ Production deployment is intended for Vercel with:
 
 ## Demo Safety
 
-All contact details, dashboard data, products, orders, prices, testimonials, and business details are demo/static placeholders. Do not add real client details unless explicitly provided and authorized.
+All contact details, dashboard data, products, orders, prices, and business details are demo/static placeholders. Do not add real client details unless explicitly provided and authorized.
 
 ## Credit
 
@@ -79,8 +87,8 @@ Built as a premium flower business sales demo for MSPixelPulse Agency.
 ## Website and demo management
 
 - **Live Website:** [https://flower.mspixelpulse.com](https://flower.mspixelpulse.com)
-- **Original Vercel URL (fallback):** [https://ms-flower-boutique-demo.vercel.app](https://ms-flower-boutique-demo.vercel.app)
+- **Original Vercel URL:** `https://ms-flower-boutique-demo.vercel.app` (redirects to the live website)
 - **MSPixelPulse Projects:** [MSPixelPulse Projects](https://mspixelpulse.com/projects)
 - **Aurelion Demo Library:** [Private Demo Management — Owner Access Required](https://mahakpatel.com/play/ai?view=demo-library)
 
-The category subdomain is the primary public demo link; the original Vercel address stays available as a fallback. The Aurelion link is an owner-only management interface and does not grant access.
+The category subdomain is the primary public demo link; the original Vercel address redirects to it (`vercel.json`). The Aurelion link is an owner-only management interface and does not grant access.
