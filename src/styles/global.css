@@ -555,6 +555,17 @@ th { color: var(--plum); background: var(--blush); }
 @keyframes whatsappPulse { 50% { transform: translateY(-3px) scale(1.04); } }
 @keyframes spin { to { transform: rotate(360deg); } }
 
+/* Respect the visitor's reduced-motion setting: no falling petals or looping effects. */
+@media (prefers-reduced-motion: reduce) {
+  .petals { display: none; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 @media (max-width: 1080px) {
   .desktop-nav { display: none; }
   .header-whatsapp { display: none; }
