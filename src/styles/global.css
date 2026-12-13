@@ -595,7 +595,7 @@ th { color: var(--plum); background: var(--blush); }
   .mobile-submenu a { font-size: .86rem; background: rgba(255,255,255,.42); }
   .mobile-nav .whatsapp-action { width: 100%; min-height: 48px; }
   .hero, .split, .split.compact, .product-detail, .contact-layout, .cart-layout, .order-layout, .delivery-layout { grid-template-columns: 1fr; }
-  .page-hero, .landing-banner { grid-template-columns: 1fr; }
+  .page-hero, .landing-banner { grid-template-columns: minmax(0, 1fr); }
   .page-hero-media .image-frame { min-height: 340px; aspect-ratio: 16 / 11; }
   .product-grid, .service-grid { grid-template-columns: repeat(2, 1fr); }
   .occasion-grid, .occasion-grid.large, .blog-grid, .gallery-grid, .dashboard-grid { grid-template-columns: repeat(2, 1fr); }
@@ -654,3 +654,13 @@ th { color: var(--plum); background: var(--blush); }
   .floating-cart { bottom: 88px; }
   .floating-whatsapp { bottom: 30px; }
 }
+
+/* Concept-website disclosure: slim bar above the app and one credit line in the footer. */
+.concept-bar { margin: 0; padding: 7px 16px; text-align: center; font-size: 13px; line-height: 1.4; font-weight: 600; letter-spacing: .01em; color: #fff; background: #4a2433; }
+.footer .footer-concept { grid-column: 1 / -1; margin-top: 6px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.22); font-size: 14px; line-height: 1.6; }
+.footer .footer-concept a { text-decoration: underline; text-underline-offset: 3px; }
+/* Footer CTA card: keep its copy readable on the light card and size the single button to its label (mobile keeps the full-width stack). */
+.footer .footer-cta p { color: var(--plum); }
+.footer .footer-cta .button-row { display: flex; }
+/* Footer link lists: 24px minimum tap height (WCAG 2.2 target size). */
+.footer div:not(.social-links) > a { padding-block: 2px; }
