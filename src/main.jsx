@@ -2,7 +2,7 @@ import React, { createContext, useContext, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { submitInquiry } from './lib/mspInquiry';
 import { BrowserRouter, Link, NavLink, Route, Routes, useLocation, useParams } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import {
   ArrowRight,
   BadgeDollarSign,
@@ -420,7 +420,7 @@ function Header() {
       <div className="header-actions">
         <Link className="cart-pill" to="/cart" aria-label={`Cart with ${items.length} items`}><ShoppingBag size={18} /><span>{items.length}</span><em>Order</em></Link>
         <Link className="header-whatsapp whatsapp-action" to="/order-inquiry"><ButtonIcon type="send" /> Order (demo)</Link>
-        <button className="menu-button" type="button" onClick={() => setOpen(!open)} aria-label="Toggle mobile menu">{open ? <X /> : <Menu />}</button>
+        <button className="menu-button" type="button" onClick={() => setOpen(!open)} aria-label="Toggle mobile menu" aria-expanded={open}>{open ? <X /> : <Menu />}</button>
       </div>
       <AnimatePresence>
         {open && (
@@ -987,4 +987,4 @@ function App() {
   );
 }
 
-createRoot(document.getElementById('root')).render(<App />);
+createRoot(document.getElementById('root')).render(<MotionConfig reducedMotion="user"><App /></MotionConfig>);
